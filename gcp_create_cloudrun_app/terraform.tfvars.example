@@ -1,0 +1,9 @@
+project_id      = "SEU-PROJETO"
+region          = "southamerica-east1"
+network_name    = "gcp-mycloud-network"
+subnetwork_name = "infra"
+secret_name     = "mysql-sandbox-root"
+
+# ATENÇÃO: este valor é um segredo e hoje vai em texto puro para o Cloud Run.
+# Nunca commitar o terraform.tfvars real. Pendência: mover para o Secret Manager.
+secret_app = "TROCAR"

@@ -1,0 +1,8 @@
+project_id = "SEU-PROJETO"
+region     = "southamerica-east1"
+
+# IP público de quem administra o banco, com máscara /32.
+dba_ip = "203.0.113.10/32"
+
+# Nome do segredo no Secret Manager (a senha NÃO vai aqui).
+secret_name = "mysql-sandbox-root"

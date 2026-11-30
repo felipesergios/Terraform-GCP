@@ -1,0 +1,9 @@
+project_id = "SEU-PROJETO"
+region     = "southamerica-east1"
+zone       = "southamerica-east1-a"
+
+# IP público de quem acessa a VM por SSH (sem /32: o módulo acrescenta).
+ssh_ip_sysadmin = "203.0.113.10"
+
+ssh_user            = "SEU-USUARIO"
+ssh_public_key_path = "~/.ssh/id_rsa.pub"
