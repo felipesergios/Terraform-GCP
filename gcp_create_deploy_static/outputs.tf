@@ -8,6 +8,11 @@ output "website_url" {
   value       = "http://${google_storage_bucket.website.name}.storage.googleapis.com"
 }
 
+output "app_url" {
+  description = "URL HTTPS do front-end (endpoint de objetos do Cloud Storage)."
+  value       = "https://storage.googleapis.com/${google_storage_bucket.website.name}/index.html"
+}
+
 output "upload_command" {
   description = "Comando para enviar o conteúdo da pasta site/."
   value       = "gcloud storage rsync --recursive ./site gs://${google_storage_bucket.website.name}"

@@ -32,8 +32,9 @@ declare -A PROJECTS=(
     [gcp_create_database]=true
     [gcp_create_cloudrun_app]=true
 
+    [gcp_create_deploy_static]=true
+
     [gcp_create_instance]=false
-    [gcp_create_deploy_static]=false
 )
 
 # Ordem de execução dos projetos
@@ -145,6 +146,42 @@ deploy_project() {
     cd "$ROOT_DIR"
 }
 
+# Gera js/config.js com a URL da API (output do Cloud Run) e envia
+# a pasta site/ para o bucket do front-end.
+publish_static_site() {
+
+    local static_dir="${ROOT_DIR}/gcp_create_deploy_static"
+    local site_dir="${static_dir}/site"
+    local api_url bucket app_url
+
+    log "Publicando o front-end no Cloud Storage..."
+
+    command -v gcloud >/dev/null 2>&1 \
+        || error "gcloud não encontrado no PATH (necessário para publicar o site)."
+
+    api_url="$(terraform -chdir="${ROOT_DIR}/gcp_create_cloudrun_app" output -raw simple_api__url)" \
+        || error "Não foi possível obter a URL da API (output simple_api__url)."
+
+    bucket="$(terraform -chdir="$static_dir" output -raw bucket_name)" \
+        || error "Não foi possível obter o nome do bucket (output bucket_name)."
+
+    printf 'window.APP_CONFIG = { apiUrl: "%s" };\n' "$api_url" > "${site_dir}/js/config.js"
+
+    # no-cache: o navegador sempre busca a versão nova após cada deploy.
+    gcloud storage rsync \
+        --recursive \
+        --delete-unmatched-destination-objects \
+        --cache-control="no-cache" \
+        "$site_dir" \
+        "gs://${bucket}" \
+        || error "Falha ao enviar os arquivos do site."
+
+    app_url="$(terraform -chdir="$static_dir" output -raw app_url)"
+
+    log "Front-end publicado: ${app_url}"
+    log "API: ${api_url}"
+}
+
 # ============================================================
 # EXECUÇÃO PRINCIPAL
 # ============================================================
@@ -203,6 +240,10 @@ main() {
         fi
 
     done
+
+    if [[ "${PROJECTS[gcp_create_deploy_static]:-false}" == true ]]; then
+        publish_static_site
+    fi
 
     log "============================================================"
     log "TODOS OS DEPLOYS FORAM CONCLUÍDOS COM SUCESSO!"

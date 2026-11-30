@@ -1,4 +1,5 @@
 project_id    = "felipeufrn"
 region        = "southamerica-east1"
 bucket_name   = "felipeufrn-static-site-SEU-SUFIXO-UNICO"
-force_destroy = false
+# true: o destroy.sh consegue apagar o bucket mesmo com os arquivos do site dentro.
+force_destroy = true

@@ -29,8 +29,9 @@ declare -A PROJECTS=(
     [gcp_create_database]=true
     [gcp_create_cloudrun_app]=true
 
+    [gcp_create_deploy_static]=true
+
     [gcp_create_instance]=false
-    [gcp_create_deploy_static]=false
 )
 
 # ============================================================
