@@ -32,7 +32,7 @@ API de cadastro de clientes para uma pequena empresa (o banco se chama `erp`). U
 | `DELETE /costumers/:id` | JWT | remove cliente |
 | `GET /doc` | — | documentação Swagger |
 
-O token vai no cabeçalho `x-access-token`. Na inicialização, o `npm start` roda `knex migrate:latest` e `knex seed:run` antes de subir o servidor (ver pendências: o seed apaga os dados).
+O token vai no cabeçalho `x-access-token`. Na inicialização, o `npm start` roda as migrações do banco (`knex migrate:latest`) antes de subir o servidor.
 
 ---
 
@@ -143,7 +143,7 @@ O que acontece quando o banco cai: `GET /` com token continua `200` porque não 
 
 - **Minimização:** a API só grava os quatro campos do cliente; não há CPF. Mas `GET /costumers` devolve todos os clientes com todos os campos, sem paginação nem filtro por perfil.
 - **Região:** os dados do banco ficam no Brasil. Os logs ficam no bucket `_Default` com localização `global`, o que pode ser transferência internacional (art. 33). Mitigação: criar bucket de logs em `southamerica-east1`.
-- **Dados do projeto:** só dados **fictícios** (seed) são usados na disciplina.
+- **Dados do projeto:** só dados **fictícios** são usados na disciplina.
 
 ---
 
@@ -185,11 +185,6 @@ Valores aproximados para `southamerica-east1`; conferir na [calculadora do Googl
 ---
 
 ## 9. Pendências conhecidas (por prioridade)
-
-**Críticas — segurança e dados**
-- [ ] A imagem pública `felipesergios/simple-api` contém `.env`, `.git` e o arquivo `api-deploy.yml` com o segredo JWT e uma senha de banco em texto puro. Trocar esses segredos, criar `.dockerignore` (`.env`, `.git`, `api-deploy.yml`, `node_modules`) e reconstruir a imagem.
-- [ ] O `npm start` roda `knex seed:run` a cada partida, e o seed **apaga todos os clientes e usuários**. Com o Cloud Run escalando a zero, cada partida a frio zera o banco. Tirar o seed do `start` e rodar migração uma vez (Cloud Run Job ou manualmente).
-- [ ] O seed cria usuários administradores com senhas fixas que estão no código público (e um deles com senha sem hash). Remover e criar usuários reais fora do código.
 
 **Importantes**
 - [ ] Trocar `root@%` por usuário dedicado da aplicação, só com permissão no banco `my-database`.

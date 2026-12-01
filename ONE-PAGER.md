@@ -56,7 +56,6 @@ Projeto hospedado na conta de: Felipe Sérgio (projeto `felipeufrn`). Custo esti
 
 | Tarefa | Responsável | Prazo |
 |---|---|---|
-| Corrigir imagem (seed, `.dockerignore`, segredos) | Felipe Sérgio | Aula 27 |
 | Infraestrutura Terraform (rede, banco, Cloud Run) | Felipe Sérgio | Aula 27 |
 | Extensão: front-end no Cloud Storage (deploy e teste) | Felipe Sérgio | Aula 28 |
 | Segurança / IAM | Felipe Sérgio | Aula 28 |
