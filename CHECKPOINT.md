@@ -16,7 +16,7 @@ Horários em UTC (Brasília = UTC-3). O e-mail da conta pessoal foi omitido.
 | Firewall | Nenhuma regra na `gcp-mycloud-network`. A rede `default` tem SSH, RDP e ICMP abertos a `0.0.0.0/0` (sem VMs) | Atenção |
 | Cloud SQL | IP privado + IP público restrito a 1 IP /32; SSL não obrigatório | Atenção |
 | Localização (LGPD) | Tudo em `southamerica-east1`; segredo com replicação automática | OK |
-| Custos | Pendente: dados de faturamento aparecem com cerca de 1 dia de atraso | Pendente |
+| Custos | Estimado pelo tempo de uso: menos de US$ 0,05 no teste (faturamento real com 1 dia de atraso) | Estimado |
 | Caos (Cloud SQL parado) | API inteira indisponível por 24 min 25 s; volta cerca de 1 min após o `apply` | Feito |
 | Drift | Diferença no banco durante o caos (`apply`: 1 changed); exit 0 em todos após restaurar | Feito |
 
@@ -78,7 +78,9 @@ Ressalva: o IP público aceita conexão sem criptografia vinda do IP autorizado.
 
 ## 3. Custos
 
-Pendente. O projeto foi criado em 01/12/2026, e os dados de faturamento aparecem com cerca de 1 dia de atraso. Não há export para o BigQuery neste projeto, então o valor será lido no Billing Reports, filtrado pelo projeto. Crédito disponível no início: US$ 49,99 de US$ 50,00.
+Valor real indisponível: o faturamento é consolidado com até 1 dia de atraso, e o projeto não tem export para o BigQuery.
+
+Estimativa pelo tempo de uso em 01/12/2026: ambiente no ar por cerca de 1 h 45 min, com o Cloud SQL ligado por cerca de 1 h 20 min (ficou parado durante o caos). A cerca de US$ 0,02/h para o db-f1-micro, o teste custou **menos de US$ 0,05**, quase tudo do Cloud SQL. Crédito disponível no início: US$ 49,99 de US$ 50,00.
 
 ## 4. LGPD — localização dos recursos
 
